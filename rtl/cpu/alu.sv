@@ -4,10 +4,33 @@ module alu (
     input logic [7:0] src_1,
     input logic [7:0] src_2,
 
-    output logic [7:0] dst_val,
-    output logic zero // useful for branching -- you can remove this if you are not implementing branching
+    output logic [7:0] dst_val
+    // output logic zero // useful for branching -- you can remove this if you are not implementing branching
 );
+    typedef enum logic [2:0] {
+        AND = 3'b000,
+        OR = 3'b001,
+        XOR = 3'b010,
+        ADD = 3'b011,
+        SUB = 3'b100,
+        LDI = 3'b101
+        /* more optional stuff here
+        MULT =
+        DIV =
+        LSL =
+        */
+    } opcode_t;
 
-    // todo: generate a case statement based on op
+    always_comb begin
+        case (op)
+            AND: dst_val = src_1 & src_2;
+            OR: dst_val = src_1 | src_2;
+            XOR: dst_val = src_1 ^ src_2;
+            ADD: dst_val = src_1 + src_2;
+            SUB: dst_val = src_1 - src_2;
+            LDI: dst_val = src_2;
+            default: dst_val = '0;
+        endcase
+    end
 
 endmodule

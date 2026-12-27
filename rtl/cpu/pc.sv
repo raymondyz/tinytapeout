@@ -14,7 +14,7 @@ module pc #(
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) pc_out <= '0;
-        else if (en) pc_out <= pc_out + 1'b1;
+        else if (enable) pc_out <= pc_out + 1'b1;
     end
 
 endmodule

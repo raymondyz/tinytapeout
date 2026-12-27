@@ -19,4 +19,17 @@ module rf #(
 
     logic [7:0] reg_file [0:RF_SIZE-1];
 
+    assign rs1_val = reg_file[rs1];
+    assign rs2_val = reg_file[rs2];
+
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            for (int i = 0; i < RF_SIZE; i++) begin
+                reg_file[i] <= '0;
+            end
+        end else if (wr_enable) begin
+            reg_file[dst_reg] <= wr_data;
+        end
+    end
+
 endmodule

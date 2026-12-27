@@ -5,9 +5,8 @@ module imem #(
 )(
     input logic clk,
 
-    input logic enable;
-    input logic [$clog2(IMEM_SIZE)-1:0] address;
-    input logic [7:0] data;
+    input logic enable,
+    input logic [7:0] data,
 
     input logic [$clog2(IMEM_SIZE)-1:0] pc,
     output logic [7:0] instruction
