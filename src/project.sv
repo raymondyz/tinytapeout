@@ -1,4 +1,4 @@
-module tinytapeout (
+module tt_um_raymondyz_bruin_tapeout_cpu (
     input logic [7:0] ui_in,
     output logic [7:0] uo_out,
     input logic [7:0] uio_in,
@@ -14,6 +14,9 @@ module tinytapeout (
     logic rx_valid;
     logic [1:0] pc;
     logic imem_enable, pc_enable, exec_enable, done;
+
+    // unused inputs, listed to prevent lint warnings
+    wire _unused = &{ena, ui_in, uio_in[7:4], uio_in[2], 1'b0};
 
     assign uo_out = 8'd0;
     assign uio_out = {5'd0, miso, 2'd0};
