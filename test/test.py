@@ -49,8 +49,8 @@ def drive(dut, cs_n, sclk=0, mosi=0):
 
 
 async def start(dut):
-    # 10 MHz
-    cocotb.start_soon(Clock(dut.clk, 100, unit="ns").start())
+    # 50 MHz
+    cocotb.start_soon(Clock(dut.clk, 20, unit="ns").start())
     dut.ena.value = 1
     dut.ui_in.value = 0
     drive(dut, cs_n=1)

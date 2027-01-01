@@ -45,7 +45,7 @@ Opcodes 101 to 111 do nothing.
 
 ## How to test
 
-Connect an SPI controller using mode 0, most significant bit first, with SCLK no faster than 1/16 of the project clock (625 kHz with a 10 MHz clock).
+Connect an SPI controller using mode 0, most significant bit first, with SCLK no faster than 1/16 of the project clock (3.125 MHz with a 50 MHz clock).
 
 | Pin | Signal |
 | --- | --- |
